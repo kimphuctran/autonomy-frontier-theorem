@@ -40,5 +40,37 @@ class Frontier(unittest.TestCase):
                 args=p,q,*rng.random(3),a,c,rng.random()/3
                 self.assertAlmostEqual(solve(*args)[0],lp(*args)[0],places=8)
 
+    def test_pooled_peak(self):
+        from robust import robust, adversary_lp
+        for cbar in (.6248888888888888,.35333333333333333):
+            args=[np.array([.5,.5]),np.array([1/3,2/3]),.05,.5,.4,.98,cbar,.02]
+            value,d,j=robust(*args)
+            self.assertAlmostEqual(value,adversary_lp(*args),places=9)
+            np.testing.assert_allclose(j,.05/(cbar+.02))
+            np.testing.assert_allclose(d,0.,atol=1e-10)
+
+    def test_randomised_tails(self):
+        from joint_audit import I, K, GRID, band, evaluate
+        from scipy.special import ndtr
+        p,q=ndtr(1-GRID),ndtr(-GRID)
+        for k in (0.,.25,2.0):
+            lower,upper=band(p,q,.02,(.75,.95),(.08,.14),k)
+            actual=evaluate(p,q,.9,.1,k)
+            self.assertTrue(np.all(lower<=actual+1e-12))
+            self.assertTrue(np.all(upper>=actual-1e-12))
+            self.assertTrue(np.all(upper[2:,I==K]==0.))
+
+    def test_permutation_cost(self):
+        from paired import evaluate, product
+        joint=np.array([[[.2,.1],[.1,.2],[.1,.3]],[[.05,.2],[.1,.25],[.3,.1]]])
+        dec=np.array([.1,.0,.1,.0,.1,.4,.2,.6,.0])
+        r=evaluate(joint,dec,.02)
+        independent=evaluate(product(joint),dec,.02)
+        q=joint[1].sum(axis=1)
+        w=dec[6:]-dec[3:6]
+        c=joint[1,:,1]/q
+        np.testing.assert_allclose(r[2:4],independent[2:4])
+        self.assertAlmostEqual(r[4]-independent[4],q@((w-q@w)*(c-q@c)),places=12)
+
 if __name__=='__main__':
     unittest.main()
