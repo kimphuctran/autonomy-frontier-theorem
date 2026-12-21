@@ -1,0 +1,6 @@
+n, tightened, mean utility, failure rate, mean lower bound
+1000 [[0.         0.60358709 0.568      0.55730014]
+ [1.         0.17205589 0.         0.12557554]]
+n, tightened, mean utility, failure rate, mean lower bound
+10000 [[0.         0.60279926 0.352      0.58783657]
+ [1.         0.53138985 0.         0.51657177]]

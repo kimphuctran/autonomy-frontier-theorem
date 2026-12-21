@@ -1,30 +1,44 @@
+"""Small regression suite for the observable-decision model."""
 import unittest
 import numpy as np
-from frontier import frontier, optimise, roc, deficit
+from frontier import solve, lp, band_value, audit_radius
+from verify import SENSORS, gaussian
+from intersection import corner
 
 
-class Tests(unittest.TestCase):
-    def test_random(self):
-        rng = np.random.default_rng(1931)
-        for n in range(2, 8):
-            for _ in range(50):
-                args = (*rng.dirichlet(np.ones(n), 2), *rng.random(3))
-                self.assertAlmostEqual(frontier(*args), optimise(*args), places=7)
-
+class Frontier(unittest.TestCase):
     def test_singular(self):
-        self.assertEqual(roc([1,0],[0,1],0), 1)
-        self.assertEqual(frontier([1],[1],0,1,0), 0)
+        self.assertEqual(solve([1,0],[0,1],0,0,0)[0],1)
+        self.assertAlmostEqual(solve([1],[1],.05,.2,.3)[0],.25)
 
-    def test_uninformative(self):
-        self.assertAlmostEqual(optimise([.6,.4],[.2,.8],.05,1,1,.5,.5), .15)
-        self.assertAlmostEqual(frontier([1],[1],.05,.2,.3), .25)
+    def test_noisy_switches(self):
+        for cap in (19/128,19/72):
+            values = [solve(p,q,.05,.5,cap,.9,.1)[0] for p,q in SENSORS.values()]
+            self.assertAlmostEqual(*values)
 
-    def test_information(self):
-        self.assertAlmostEqual(deficit(1,.01), .91920686)
-        self.assertEqual(deficit(1,.5), 0)
-        self.assertEqual(deficit(1,0), 1)
+    def test_sight(self):
+        w,z = corner(10.,39.)
+        self.assertAlmostEqual(6*w/(6-z),10.)
+        self.assertAlmostEqual(5*w/(5-z),39.)
 
-    def test_tv(self):
-        for p,q,v in [([.6,.4],[.2,.8],.15),([.45,.55],[.05,.95],.45)]:
-            self.assertAlmostEqual(roc(p,q,.05), v)
-            self.assertAlmostEqual(sum(abs(a-b) for a,b in zip(p,q))/2,.4)
+    def test_signal_dependent(self):
+        u,j0,j1,f=lp([.5,.5],[1/3,2/3],.05,.5,.4,.98,[.98-.94/15,.98-.94*29/30],.02)
+        self.assertAlmostEqual(u,.3142)
+        self.assertAlmostEqual(f+.02*j1,.05)
+
+    def test_charge(self):
+        self.assertAlmostEqual(float(band_value(gaussian,.05,.5,.3,.9,.1,.8)),gaussian(.05))
+        self.assertLess(audit_radius(877),.05)
+        self.assertGreater(audit_radius(876),.05)
+
+    def test_full_lp(self):
+        rng=np.random.default_rng(42)
+        for n in (2,4,8):
+            for _ in range(10):
+                p,q=rng.dirichlet(np.ones(n),2)
+                c,a=sorted(rng.random(2))
+                args=p,q,*rng.random(3),a,c,rng.random()/3
+                self.assertAlmostEqual(solve(*args)[0],lp(*args)[0],places=8)
+
+if __name__=='__main__':
+    unittest.main()
