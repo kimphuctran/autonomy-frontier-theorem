@@ -53,6 +53,20 @@ Both instruments have total variation 0.40. At an erroneous commitment cap of 0.
 
 A practical implication for [representation learning](https://github.com/kimphuctran/hclm) is to evaluate model updates at the operating points the system is actually authorised to use. The [labelled audit experiment](audit.py) compares direct use of empirical frequencies with simultaneous confidence margins. Smaller samples can make those margins costly in useful decisions.
 
+## Direct comparisons with recent work
+
+[Hua et al.](https://arxiv.org/abs/2507.15886) combine monitoring and intervention costs. With one optional monitor, their normalised population constraint arises here when both conditional trial caps equal one. On A and B at a charge of 0.02 and an overall limit of 0.05, that formulation favours A (0.6375 versus 0.5961). Adding probe caps of 0.50 and 0.30 favours B (0.5552 versus 0.5400).
+
+[Rava and Gang](https://bradleyrava.github.io/Papers/npi.pdf) optimise two likelihood-ratio thresholds with an undecided region. Sending undecided cases to a noisy test changes how risk is counted. If the selective error in conflict cases is r and the undecided fraction in that state is j, the final charge is (1−j)r + (c+k)j.
+
+[Calibrate-Then-Delegate](https://arxiv.org/abs/2604.14251) motivates a routing score based on change in probability assigned to the correct class. [Bingham](https://arxiv.org/abs/2610.21919) studies information gain and acquisition costs. We evaluate the corresponding population rankings, plus uncertainty, on 200 paired synthetic experiments under four settings. Every ranking receives its best feasible cutoff, randomisation on the boundary and an optimised direct decision. The exact two-threshold solution uses the same laws and costs.
+
+![Paired experiments under common constraints. The direct baseline, value-ranking policy and exact solution are compared across four combinations.](figures/comparison.png)
+
+*The first line under each group gives the two favourable observation probabilities. The [full table](comparison_summary.csv) includes uncertainty, conditional value and information gain. These are comparisons of population decision rules. They do not measure the performance of published neural networks or calibration pipelines.*
+
+When the prior used to rank uncertainty is free to change, a single uncertainty threshold can represent any bounded likelihood-ratio interval by centring it in log odds. The plotted differences concern fixed population priors. They do not establish that one family of classifiers always outperforms another.
+
 ## Reproduce
 
 Run from this directory in a writable copy with Python 3.12. Make sure the parent directory is writable if regenerating figures.
@@ -62,19 +76,17 @@ Run from this directory in a writable copy with Python 3.12. Make sure the paren
     python audit.py
     python intersection.py
     python figures.py
+    python compare.py
+    python -m unittest -v
 
-The last two commands write four figure PDFs in the parent directory. No data downloads are required. The Python scripts generate all data. The scenarios use fixed latent labels, static sight lines and hypothetical observation errors. The model cannot determine whether a vehicle should move on a real road. None of the budgets or distances specifies a driving rule.
+The plotting scripts write five PDFs in the parent directory and five PNGs in figures/. No data downloads are required. The Python scripts generate all data. The scenarios use fixed latent labels, static sight lines and hypothetical observation errors. The model cannot determine whether a vehicle should move on a real road. None of the budgets or distances specifies a driving rule.
 
 ## Code and results
 
+- compare.py writes comparison_summary.csv and ranking.csv from paired six-outcome experiments. The compact summaries and plots are included here. The detailed per-instance logs are regenerated locally.
+
 - frontier.py implements an optimiser over likelihood-ratio prefixes, a separate sparse HiGHS formulation and a vectorised scalar search for plots and continuous experiments. solve returns the value, direct state-1 mass and trial state-1 mass. lp returns useful commitment, trial mass in states 0 and 1, and erroneous commitment before adding the trial charge.
-- verify.py regenerates results.csv, gaussian.csv, comparison.csv and timing.csv. It compares 900 optima in three families, checks endpoint and singular laws and verifies the two reversals. The five original budget pairs remain in results.csv. Timing is a local benchmark and will change across runs. run.txt records the original console output.
+- verify.py regenerates results.csv, gaussian.csv, comparison.csv and timing.csv. It compares 900 optima in three families, checks endpoint and singular laws and verifies the two reversals. The sensor table covers seven budget pairs. Timing is a local benchmark and will change across runs. run.txt records the numerical checks.
 - audit.py writes audit.csv and compares two policies in 500 repetitions per sample size. Each pair uses the same labelled samples and a predetermined threshold grid. The script evaluates feasibility with the known generating laws after choosing thresholds. audit.txt records the summaries.
 - intersection.py writes intersection.csv and sight.pdf. Two layouts have the same initial view distribution. The second view depends on the corner, so its pooled error rate can give the wrong cost after selection. The layout labels I and II denote alternative populations, not latent traffic states.
 - figures.py produces prefix.pdf, crossings.pdf and regions.pdf. The colour map is clipped at ±0.12. In comparison.csv, cases 0, 1 and 2 mean perfect, noisy, and noisy with a trial charge. In all scripts the favourable observation means that the view reports no conflict.
-
-## Checks and version history
-
-Run `python -m unittest -v` for fast regression tests. Running verify.py and audit.py also creates the full per-instance files comparison.csv and audit.csv. These large logs are regenerated locally. The short CSV summaries and example run logs are included here.
-
-The first version of the finite experiment is preserved at [aecb256](https://github.com/kimphuctran/autonomy-frontier-theorem/tree/aecb2562847fa3e03b8188af8ed8743dc22d3910). In this revision, solve and lp return decisions and conditional rates as well as objective values.
