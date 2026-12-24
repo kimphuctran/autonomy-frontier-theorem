@@ -1,5 +1,7 @@
 # The Autonomy Frontier Theorem
 
+**English** · [Français](README.fr.md) · [Nederlands](README.nl.md) · [Tiếng Việt](README.vi.md)
+
 **Kim Phuc Tran** · GEMTEX, ENSAIT, Université de Lille  
 [Human-Centered Learning Mechanics](https://arxiv.org/abs/2605.22940) · [HCLM software](https://github.com/kimphuctran/hclm)
 
