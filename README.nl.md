@@ -3,7 +3,7 @@
 [English](README.md) · [Français](README.fr.md) · **Nederlands** · [Tiếng Việt](README.vi.md)
 
 **Kim Phuc Tran** · GEMTEX, ENSAIT, Université de Lille  
-[Human-Centered Learning Mechanics](https://arxiv.org/abs/2605.22940) · [HCLM-software](https://github.com/kimphuctran/hclm)
+[Human-Centered Learning Mechanics](https://arxiv.org/abs/2605.22940) · [HCLM-software](https://github.com/kimphuctran/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE)
 
 Een zelfrijdende auto wacht bij een onoverzichtelijk kruispunt. Om de weg verderop te zien moet de auto misschien naar een kwetsbaardere positie rijden. Hoeveel verbetert dat zicht de beslissing en wie rekent het risico van die verplaatsing mee?
 
@@ -72,7 +72,7 @@ Beide instrumenten hebben een totalevariatieafstand van 0.40. Bij een limiet van
 
 *Beide limieten variëren in elk paneel. De stippellijn markeert de vorige doorsnede. De toegestane blootstelling kan bepalen welk instrument de voorkeur krijgt.*
 
-Toets bij [representatieleren](https://github.com/kimphuctran/hclm) modelupdates op de werkpunten waarvoor het systeem toestemming heeft. De [audit met labels](audit.py) vergelijkt empirische frequenties met gelijktijdige betrouwbaarheidsmarges. Bij kleine steekproeven kunnen die marges veel nuttige beslissingen kosten.
+Toets bij [representatieleren](https://github.com/kimphuctran/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE) modelupdates op de werkpunten waarvoor het systeem toestemming heeft. De [audit met labels](audit.py) vergelijkt empirische frequenties met gelijktijdige betrouwbaarheidsmarges. Bij kleine steekproeven kunnen die marges veel nuttige beslissingen kosten.
 
 ## Vergelijkingen met recent onderzoek
 

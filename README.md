@@ -3,7 +3,7 @@
 **English** · [Français](README.fr.md) · [Nederlands](README.nl.md) · [Tiếng Việt](README.vi.md)
 
 **Kim Phuc Tran** · GEMTEX, ENSAIT, Université de Lille  
-[Human-Centered Learning Mechanics](https://arxiv.org/abs/2605.22940) · [HCLM software](https://github.com/kimphuctran/hclm)
+[Human-Centered Learning Mechanics](https://arxiv.org/abs/2605.22940) · [HCLM software](https://github.com/kimphuctran/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE)
 
 An autonomous car is waiting at a blind junction. To see the next stretch of road, it may need to move into a more exposed position. How much does that view improve the decision, and who accounts for the risk of obtaining it?
 
@@ -72,7 +72,7 @@ Both instruments have total variation 0.40. At an erroneous commitment cap of 0.
 
 *Each panel varies both caps. The dashed line marks the slice used above. A change in the authorised level of exposure can change which instrument is preferable.*
 
-A practical implication for [representation learning](https://github.com/kimphuctran/hclm) is to evaluate model updates at the operating points the system is actually authorised to use. The [labelled audit experiment](audit.py) compares direct use of empirical frequencies with simultaneous confidence margins. Smaller samples can make those margins costly in useful decisions.
+A practical implication for [representation learning](https://github.com/kimphuctran/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE) is to evaluate model updates at the operating points the system is actually authorised to use. The [labelled audit experiment](audit.py) compares direct use of empirical frequencies with simultaneous confidence margins. Smaller samples can make those margins costly in useful decisions.
 
 ## Direct comparisons with recent work
 

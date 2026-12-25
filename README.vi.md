@@ -3,7 +3,7 @@
 [English](README.md) · [Français](README.fr.md) · [Nederlands](README.nl.md) · **Tiếng Việt**
 
 **Kim Phuc Tran** · GEMTEX, ENSAIT, Université de Lille  
-[Human-Centered Learning Mechanics](https://arxiv.org/abs/2605.22940) · [Phần mềm HCLM](https://github.com/kimphuctran/hclm)
+[Human-Centered Learning Mechanics](https://arxiv.org/abs/2605.22940) · [Phần mềm HCLM](https://github.com/kimphuctran/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE)
 
 Một xe tự lái đang chờ ở giao lộ bị khuất tầm nhìn. Để nhìn thấy đoạn đường phía trước, xe có thể phải tiến đến vị trí rủi ro hơn. Góc nhìn mới giúp cải thiện quyết định đến mức nào và ai tính đến rủi ro khi di chuyển để quan sát?
 
@@ -72,7 +72,7 @@ Cả hai thiết bị có khoảng cách biến phân toàn phần 0.40. Với t
 
 *Mỗi ô thay đổi cả hai mức trần. Đường đứt nét đánh dấu lát cắt vừa xét. Mức phơi nhiễm cho phép có thể làm thay đổi lựa chọn thiết bị.*
 
-Trong [học biểu diễn](https://github.com/kimphuctran/hclm), cần đánh giá bản cập nhật mô hình tại các điểm vận hành được phép. [Kiểm toán có nhãn](audit.py) so sánh cách dùng trực tiếp tần suất thực nghiệm với biên tin cậy đồng thời. Mẫu nhỏ có thể khiến các biên này làm mất nhiều quyết định có ích.
+Trong [học biểu diễn](https://github.com/kimphuctran/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE), cần đánh giá bản cập nhật mô hình tại các điểm vận hành được phép. [Kiểm toán có nhãn](audit.py) so sánh cách dùng trực tiếp tần suất thực nghiệm với biên tin cậy đồng thời. Mẫu nhỏ có thể khiến các biên này làm mất nhiều quyết định có ích.
 
 ## So sánh trực tiếp với các nghiên cứu gần đây
 

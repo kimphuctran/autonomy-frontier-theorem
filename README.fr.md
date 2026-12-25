@@ -3,7 +3,7 @@
 [English](README.md) · **Français** · [Nederlands](README.nl.md) · [Tiếng Việt](README.vi.md)
 
 **Kim Phuc Tran** · GEMTEX, ENSAIT, Université de Lille  
-[Human-Centered Learning Mechanics](https://arxiv.org/abs/2605.22940) · [Logiciel HCLM](https://github.com/kimphuctran/hclm)
+[Human-Centered Learning Mechanics](https://arxiv.org/abs/2605.22940) · [Logiciel HCLM](https://github.com/kimphuctran/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE)
 
 À un carrefour sans visibilité, une voiture autonome doit parfois s’avancer et s’exposer davantage pour voir la suite de la route. De combien cette nouvelle vue améliore-t-elle sa décision et qui prend en compte le risque encouru pour l’obtenir ?
 
@@ -72,7 +72,7 @@ Les deux instruments ont une distance en variation totale de 0.40. Si l’action
 
 *Chaque volet fait varier les deux plafonds. Le trait discontinu indique la coupe précédente. L’exposition autorisée peut déterminer le meilleur instrument.*
 
-En [apprentissage de représentations](https://github.com/kimphuctran/hclm), il convient donc d’évaluer les mises à jour aux points de fonctionnement autorisés. L’[audit avec étiquettes](audit.py) compare fréquences empiriques directes et marges de confiance simultanées. Sur de petits échantillons, ces marges peuvent réduire fortement les décisions utiles.
+En [apprentissage de représentations](https://github.com/kimphuctran/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE), il convient donc d’évaluer les mises à jour aux points de fonctionnement autorisés. L’[audit avec étiquettes](audit.py) compare fréquences empiriques directes et marges de confiance simultanées. Sur de petits échantillons, ces marges peuvent réduire fortement les décisions utiles.
 
 ## Comparaisons avec des travaux récents
 
